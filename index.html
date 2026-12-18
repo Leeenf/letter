@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEAR TEACHER LITE</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#493d32;
+  --muted:#8c7b68;
+  --paper:#f8f0df;
+  --line:#d9c9ad;
+  --gold:#a88a5b;
+  --bg:#eee8dc;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Serif KR',serif;
+}
+header{
+  text-align:center;padding:35px 16px 24px;
+  background:#e6ddcd;border-bottom:1px solid #d2c5b0;
+}
+.brand{
+  letter-spacing:5px;font-size:12px;color:var(--gold);
+}
+header h1{
+  font-family:'Nanum Myeongjo',serif;font-size:30px;
+  margin:12px 0 7px;letter-spacing:1px;
+}
+header p{font-size:13px;color:var(--muted);margin:0}
+main{max-width:900px;margin:28px auto;padding:0 16px 50px}
+.panel{
+  background:#fffdf8;border:1px solid #e1d7c6;
+  border-radius:16px;padding:23px;margin-bottom:20px;
+  box-shadow:0 5px 20px #6c563010;
+}
+h2{font-size:17px;margin:0 0 18px}
+label{
+  display:block;font-size:13px;margin:14px 0 7px;
+  color:#6d5b48;font-weight:600;
+}
+input,select,textarea{
+  width:100%;padding:12px 13px;border:1px solid #d9cfbf;
+  border-radius:8px;background:#fffefa;font:14px inherit;
+  font-family:inherit;color:var(--ink);outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:150px;resize:vertical;line-height:1.9}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.row.two{grid-template-columns:repeat(2,1fr)}
+.themes{display:flex;gap:9px;flex-wrap:wrap}
+.theme{
+  border:1px solid #d9cbb5;background:#fffaf0;
+  border-radius:30px;padding:9px 15px;cursor:pointer;
+  font-family:inherit;color:var(--ink);font-size:12px;
+}
+.theme.active{background:#78654d;color:white;border-color:#78654d}
+.preview-title{
+  text-align:center;font-size:13px;color:var(--muted);
+  letter-spacing:2px;margin:0 0 15px;
+}
+#paper{
+  width:100%;max-width:570px;min-height:660px;margin:0 auto;
+  padding:52px 48px 42px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 10% 5%,#fff9e7 0%,transparent 55%),
+    linear-gradient(135deg,#f9f1df,#f3e8d2);
+  border:1px solid #d9c6a4;
+  box-shadow:0 8px 25px #5c493020;
+  color:#514333;
+  font-family:'Nanum Myeongjo',serif;
+}
+#paper:before{
+  content:"";position:absolute;inset:13px;
+  border:1px solid #cbb58e;pointer-events:none;
+}
+#paper:after{
+  content:"";position:absolute;inset:19px;
+  border:1px solid #dfd0b4;pointer-events:none;
+}
+.paper-top{text-align:center;color:#a88b5e;font-size:11px;letter-spacing:4px}
+.paper-flower{
+  text-align:center;font-size:23px;color:#b29b72;margin:18px 0 8px;
+}
+.paper-heading{
+  text-align:center;font-size:23px;font-weight:700;
+  line-height:1.5;margin:10px 0 28px;
+}
+.paper-to{text-align:left;font-size:15px;margin-bottom:23px}
+.paper-body{
+  white-space:pre-wrap;word-break:break-word;
+  font-size:15px;line-height:2.15;min-height:260px;
+}
+.paper-sign{
+  text-align:right;white-space:pre-wrap;
+  font-size:15px;line-height:2;margin-top:28px;
+}
+.paper-bottom{
+  text-align:center;color:#ad946c;font-size:10px;
+  letter-spacing:3px;margin-top:34px;
+}
+#paper.theme-rose{
+  background:linear-gradient(135deg,#fff3ed,#f5e3d8);
+  border-color:#d9b9a9;
+}
+#paper.theme-rose:before{border-color:#c99e8b}
+#paper.theme-blue{
+  background:linear-gradient(135deg,#f1f3ef,#e3e9e2);
+  border-color:#b7c4b4;
+}
+#paper.theme-blue:before{border-color:#9ead9a}
+#paper.theme-night{
+  background:linear-gradient(135deg,#f0e9d9,#e6dcc7);
+  border-color:#aa9875;
+}
+#paper.theme-night:before{border-color:#9d855a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{
+  border:0;border-radius:9px;padding:14px 20px;
+  font-family:inherit;font-size:14px;cursor:pointer;
+}
+.primary{background:#746047;color:white;flex:1}
+.secondary{background:#eee7da;color:#5b4c39}
+button:disabled{opacity:.5;cursor:wait}
+.notice{
+  font-size:12px;color:#8c7b68;line-height:1.8;margin-top:12px;
+}
+#status{
+  display:none;margin-top:15px;padding:13px;
+  border-radius:9px;background:#f2eee4;font-size:13px;
+  line-height:1.8;
+}
+footer{text-align:center;color:#9b8c77;font-size:11px;padding:10px 20px 35px}
+@media(max-width:600px){
+  .row,.row.two{grid-template-columns:1fr}
+  .panel{padding:17px}
+  #paper{padding:42px 30px;min-height:620px}
+  .paper-heading{font-size:20px}
+  .paper-body{font-size:14px}
+  header h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">A LETTER FOR YOU</div>
+  <h1>DEAR TEACHER</h1>
+  <p>마음을 담아, 선생님께 전하는 편지</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>01. 편지 보내는 사람</h2>
+
+    <label for="teacher">받는 선생님</label>
+    <select id="teacher">
+      <option value="">선생님을 선택해 주세요</option>
+      <option>국어 선생님</option>
+      <option>수학 선생님</option>
+      <option>영어 선생님</option>
+      <option>역사 선생님</option>
+      <option>과학 선생님</option>
+      <option>체육 선생님</option>
+      <option>음악 선생님</option>
+      <option>미술 선생님</option>
+      <option>담임 선생님</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label for="grade">학년</label>
+        <input id="grade" placeholder="예: 2">
+      </div>
+      <div>
+        <label for="classNo">반</label>
+        <input id="classNo" placeholder="예: 3">
+      </div>
+      <div>
+        <label for="studentNo">번호</label>
+        <input id="studentNo" placeholder="예: 15">
+      </div>
+    </div>
+
+    <label for="studentName">학생 이름</label>
+    <input id="studentName" maxlength="30" placeholder="이름을 입력해 주세요">
+  </section>
+
+  <section class="panel">
+    <h2>02. 편지 꾸미기</h2>
+    <label>편지지 디자인</label>
+    <div class="themes">
+      <button class="theme active" data-theme="vintage" type="button">빈티지 베이지</button>
+      <button class="theme" data-theme="rose" type="button">로즈 크림</button>
+      <button class="theme" data-theme="blue" type="button">세이지 그린</button>
+      <button class="theme" data-theme="night" type="button">앤틱 골드</button>
+    </div>
+
+    <label for="title">편지 제목</label>
+    <input id="title" maxlength="100" placeholder="예: 선생님, 감사합니다">
+
+    <label for="message">편지 내용</label>
+    <textarea id="message" maxlength="5000"
+      placeholder="선생님께 전하고 싶은 마음을 자유롭게 적어 보세요."></textarea>
+
+    <label for="closing">마지막 인사</label>
+    <input id="closing" maxlength="100" placeholder="예: 항상 감사드립니다.">
+  </section>
+
+  <section class="panel">
+    <h2>03. 편지 미리보기</h2>
+    <p class="preview-title">YOUR LETTER</p>
+
+    <div id="paper" class="theme-vintage">
+      <div class="paper-top">WITH LOVE & GRATITUDE</div>
+      <div class="paper-flower">✿ ❀ ✿</div>
+      <div class="paper-heading" id="previewTitle">선생님께 전하는 마음</div>
+      <div class="paper-to" id="previewTo">Dear Teacher,</div>
+      <div class="paper-body" id="previewBody">이곳에 편지 내용이 표시됩니다.</div>
+      <div class="paper-sign" id="previewSign">감사한 마음을 담아,
+학생 드림</div>
+      <div class="paper-bottom">A LITTLE LETTER, A BIG THANK YOU</div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" type="button" onclick="updatePreview()">미리보기 새로고침</button>
+      <button class="primary" type="button" id="sendButton" onclick="sendLetter()">선생님께 편지 보내기</button>
+    </div>
+    <div class="notice">
+      작성한 편지는 편지지 이미지로 자동 변환되어 선생님께 전달됩니다.
+      보내기 전에 이름과 편지 내용을 확인해 주세요.
+    </div>
+    <div id="status" role="status"></div>
+  </section>
+</main>
+
+<footer>DEAR TEACHER LITE · 마음을 전하는 작은 편지</footer>
+
+<iframe name="sendFrame" id="sendFrame" style="display:none"></iframe>
+
+<form id="sendForm" method="POST" target="sendFrame" style="display:none">
+  <input name="teacher">
+  <input name="grade">
+  <input name="classNo">
+  <input name="studentNo">
+  <input name="studentName">
+  <input name="title">
+  <input name="message">
+  <input name="imageData">
+</form>
+
+<script>
+// ① 여기에 Apps Script 웹 앱 주소를 붙여 넣으세요.
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW9lTRKRJIXJtNtDM230LBaaTCdxHmTAOZXiPM3B7Of1B_dstvWgP0rwfCfxa3AzgVtQ/exec";
+
+// 편지지 디자인
+let selectedTheme = "vintage";
+
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll(".theme").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".theme").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    selectedTheme = button.dataset.theme;
+    updatePreview();
+  });
+});
+
+// 입력할 때마다 미리보기 갱신
+["teacher","studentName","title","message","closing"].forEach(id => {
+  $(id).addEventListener("input", updatePreview);
+  $(id).addEventListener("change", updatePreview);
+});
+
+function updatePreview() {
+  const teacher = $("teacher").value || "선생님";
+  const name = $("studentName").value || "학생";
+  const title = $("title").value || "선생님께 전하는 마음";
+  const message = $("message").value || "이곳에 편지 내용이 표시됩니다.";
+  const closing = $("closing").value || "감사한 마음을 담아,";
+
+  $("previewTitle").textContent = title;
+  $("previewTo").textContent = "Dear " + teacher + ",";
+  $("previewBody").textContent = message;
+  $("previewSign").textContent = closing + "\n" + name + " 드림";
+
+  $("paper").className = "";
+  if (selectedTheme !== "vintage") {
+    $("paper").classList.add("theme-" + selectedTheme);
+  }
+}
+
+function showStatus(message) {
+  $("status").style.display = "block";
+  $("status").textContent = message;
+}
+
+let waitingForResponse = false;
+
+$("sendFrame").addEventListener("load", () => {
+  if (waitingForResponse) {
+    waitingForResponse = false;
+    $("sendButton").disabled = false;
+    $("sendButton").textContent = "선생님께 편지 보내기";
+    showStatus(
+      "전송 요청이 처리되었습니다. 편지 저장 여부는 선생님이 스프레드시트에서 확인할 수 있습니다."
+    );
+  }
+});
+
+async function sendLetter() {
+  if (!SCRIPT_URL.startsWith("https://script.google.com/")) {
+    alert("먼저 Apps Script 웹 앱 URL을 입력해 주세요.");
+    return;
+  }
+
+  const required = [
+    ["teacher","받는 선생님을 선택해 주세요."],
+    ["grade","학년을 입력해 주세요."],
+    ["classNo","반을 입력해 주세요."],
+    ["studentNo","번호를 입력해 주세요."],
+    ["studentName","학생 이름을 입력해 주세요."],
+    ["title","편지 제목을 입력해 주세요."],
+    ["message","편지 내용을 입력해 주세요."]
+  ];
+
+  for (const [id, warning] of required) {
+    if (!$(id).value.trim()) {
+      alert(warning);
+      $(id).focus();
+      return;
+    }
+  }
+
+  if (!confirm("편지를 선생님께 보내시겠습니까?")) return;
+
+  $("sendButton").disabled = true;
+  $("sendButton").textContent = "편지 이미지 만드는 중...";
+  showStatus("편지 이미지를 준비하고 있습니다.");
+
+  try {
+    updatePreview();
+
+    await document.fonts.ready;
+
+    const canvas = await html2canvas($("paper"), {
+      scale: 1.5,
+      backgroundColor: null,
+      useCORS: true
+    });
+
+    const imageData = canvas.toDataURL("image/jpeg", 0.78);
+
+    const form = $("sendForm");
+    const values = {
+      teacher: $("teacher").value,
+      grade: $("grade").value,
+      classNo: $("classNo").value,
+      studentNo: $("studentNo").value,
+      studentName: $("studentName").value,
+      title: $("title").value,
+      message: $("message").value,
+      imageData: imageData
+    };
+
+    Object.keys(values).forEach(key => {
+      form.elements[key].value = values[key];
+    });
+
+    $("sendButton").textContent = "편지 전송 중...";
+    showStatus("편지를 선생님께 전달하고 있습니다.");
+
+    waitingForResponse = true;
+    form.action = SCRIPT_URL;
+    form.submit();
+
+  } catch (error) {
+    waitingForResponse = false;
+    $("sendButton").disabled = false;
+    $("sendButton").textContent = "선생님께 편지 보내기";
+    showStatus("오류가 발생했습니다: " + error.message);
+  }
+}
+
+updatePreview();
+</script>
+</body>
+</html>
